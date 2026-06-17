@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>速成輸入法 70 題挑戰</title>
+    <!-- 使用 Tailwind CSS 進行美觀的排版與響應式設計 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'PingFang HK', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+        .radio-custom:checked + label {
+            background-color: #eff6ff;
+            border-color: #3b82f6;
+        }
+        .correct-answer { background-color: #dcfce7 !important; border-color: #22c55e !important; color: #166534; }
+        .wrong-answer { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b; }
+        
+        /* 平滑滾動 */
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased selection:bg-blue-200">
+
+    <div class="max-w-5xl mx-auto px-4 py-8">
+        <!-- 標題區塊 -->
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 mb-4">
+                速成輸入法進階挑戰 (70題)
+            </h1>
+            <p class="text-lg text-slate-600 mb-8">測試您的中打基本功！視窗可自由縮放，版面會自動適應。</p>
+
+            <!-- SVG 科學圖表：打字學習曲線模型 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 max-w-3xl mx-auto">
+                <h3 class="text-lg font-bold text-slate-700 mb-4 text-left">學習進度與準確率預測模型 (科學分佈圖)</h3>
+                <div class="w-full overflow-hidden">
+                    <svg viewBox="0 0 800 300" class="w-full h-auto" preserveAspectRatio="xMidYMid meet">
+                        <defs>
+                            <!-- 漸變背景 -->
+                            <linearGradient id="blueGradient" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.3"/>
+                                <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+                            </linearGradient>
+                            <linearGradient id="greenGradient" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#22c55e" stop-opacity="0.3"/>
+                                <stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
+                            </linearGradient>
+                        </defs>
+                        
+                        <!-- 網格線 -->
+                        <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4">
+                            <line x1="50" y1="50" x2="750" y2="50" />
+                            <line x1="50" y1="100" x2="750" y2="100" />
+                            <line x1="50" y1="150" x2="750" y2="150" />
+                            <line x1="50" y1="200" x2="750" y2="200" />
+                            <line x1="50" y1="250" x2="750" y2="250" />
+                        </g>
+
+                        <!-- 軸線 -->
+                        <g stroke="#94a3b8" stroke-width="2">
+                            <line x1="50" y1="50" x2="50" y2="250" />
+                            <line x1="50" y1="250" x2="750" y2="250" />
+                        </g>
+
+                        <!-- 標籤 -->
+                        <g fill="#64748b" font-size="12" font-family="sans-serif">
+                            <text x="20" y="55">100%</text>
+                            <text x="25" y="155">50%</text>
+                            <text x="25" y="255">0%</text>
+                            <text x="350" y="280">練習次數 (Sessions)</text>
+                        </g>
+
+                        <!-- 準確率曲線 (綠色) -->
+                        <path d="M 50 250 Q 150 220 250 120 T 450 70 T 750 60" fill="none" stroke="#22c55e" stroke-width="3" />
+                        <path d="M 50 250 Q 150 220 250 120 T 450 70 T 750 60 L 750 250 L 50 250 Z" fill="url(#greenGradient)" />
+                        
+                        <!-- 速度曲線 (藍色) -->
+                        <path d="M 50 250 Q 200 240 350 180 T 550 100 T 750 80" fill="none" stroke="#3b82f6" stroke-width="3" />
+                        <path d="M 50 250 Q 200 240 350 180 T 550 100 T 750 80 L 750 250 L 50 250 Z" fill="url(#blueGradient)" />
+
+                        <!-- 圖例 -->
+                        <g font-size="12" font-family="sans-serif" fill="#475569">
+                            <circle cx="620" cy="20" r="5" fill="#22c55e" />
+                            <text x="635" y="24">準確率預測 (%)</text>
+                            <circle cx="620" cy="40" r="5" fill="#3b82f6" />
+                            <text x="635" y="44">打字速度預測 (WPM)</text>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </header>
+
+        <!-- 測驗表單 -->
+        <form id="quizForm">
+            <div id="questionsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+                <!-- 題目將透過 JavaScript 動態生成於此 -->
+            </div>
+
+            <!-- 浮動/底部提交按鈕 -->
+            <div class="mt-12 text-center sticky bottom-6 z-10">
+                <button type="submit" id="submitBtn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-12 rounded-full shadow-lg transform transition hover:scale-105 focus:outline-none focus:ring-4 focus:ring-indigo-300 text-xl">
+                    提交答案並看結果
+                </button>
+            </div>
+        </form>
+
+        <!-- 結果顯示區塊 -->
+        <div id="resultsBlock" class="hidden mt-10 bg-white p-8 rounded-2xl shadow-xl text-center border-t-8 border-indigo-500">
+            <h2 class="text-3xl font-bold text-slate-800 mb-4">測驗完成！</h2>
+            <div class="text-6xl font-black text-indigo-600 mb-6" id="scoreDisplay">0 / 70</div>
+            <p class="text-lg text-slate-600 mb-6" id="scoreMessage"></p>
+            <button onclick="window.scrollTo(0,0)" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold py-2 px-6 rounded-lg transition">
+                返回頂部查看錯題解析
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 倉頡字根對映表 (排除 X難, Z重 以利生成常規混淆選項)
+        const rootMap = {A:'日', B:'月', C:'金', D:'木', E:'水', F:'火', G:'土', H:'竹', I:'戈', J:'十', K:'大', L:'中', M:'一', N:'弓', O:'人', P:'心', Q:'手', R:'口', S:'尸', T:'廿', U:'山', V:'女', W:'田', Y:'卜'};
+        
+        // 70個中文字的倉頡與速成資料庫
+        const rawData = [
+            { char: '明', full: '日月 (AB)', code: 'AB' },
+            { char: '我', full: '竹手戈 (HQI)', code: 'HI' },
+            { char: '你', full: '人弓火 (ONF)', code: 'OF' },
+            { char: '他', full: '人木 (OD)', code: 'OD' },
+            { char: '她', full: '女木 (VD)', code: 'VD' },
+            { char: '的', full: '竹日心戈 (HAPI)', code: 'HI' },
+            { char: '是', full: '日一卜人 (AMYO)', code: 'AO' },
+            { char: '有', full: '大月 (KB)', code: 'KB' },
+            { char: '不', full: '一火 (MF)', code: 'MF' },
+            { char: '在', full: '大土 (KG)', code: 'KG' },
+            { char: '們', full: '人日弓 (OAN)', code: 'ON' },
+            { char: '學', full: '竹月弓木 (HBND)', code: 'HD' },
+            { char: '生', full: '竹手一 (HQM)', code: 'HM' },
+            { char: '地', full: '土心木 (GPD)', code: 'GD' },
+            { char: '天', full: '一大 (MK)', code: 'MK' },
+            { char: '時', full: '日土木戈 (AGDI)', code: 'AI' },
+            { char: '候', full: '人中一大 (OLMK)', code: 'OK' },
+            { char: '香', full: '竹木日 (HDA)', code: 'HA' },
+            { char: '港', full: '水廿山 (ETU)', code: 'EU' },
+            { char: '吃', full: '口人弓 (RON)', code: 'RN' },
+            { char: '喝', full: '口日心女 (RAPV)', code: 'RV' },
+            { char: '玩', full: '一土一山 (MGMU)', code: 'MU' },
+            { char: '樂', full: '女戈戈木 (VIID)', code: 'VD' },
+            { char: '跑', full: '口一口山 (RMRU)', code: 'RU' },
+            { char: '跳', full: '口一中人 (RMLO)', code: 'RO' },
+            { char: '街', full: '竹人土土弓 (HOGGN)', code: 'HN' },
+            { char: '道', full: '卜廿竹山 (YTHU)', code: 'YU' },
+            { char: '路', full: '口一竹水口 (RMHER)', code: 'RR' },
+            { char: '車', full: '十田十 (JWJ)', code: 'JJ' },
+            { char: '站', full: '卜口 (YR)', code: 'YR' },
+            { char: '機', full: '木女戈戈 (DVII)', code: 'DI' },
+            { char: '飛', full: '弓竹廿人 (NHTO)', code: 'NO' },
+            { char: '書', full: '中土日 (LGA)', code: 'LA' },
+            { char: '包', full: '心口山 (PRU)', code: 'PU' },
+            { char: '筆', full: '竹中手 (HLQ)', code: 'HQ' },
+            { char: '紙', full: '女火竹心 (VFHP)', code: 'VP' },
+            { char: '功', full: '一土大尸 (MGKS)', code: 'MS' },
+            { char: '課', full: '卜口田木 (YRWD)', code: 'YD' },
+            { char: '門', full: '日弓 (AN)', code: 'AN' },
+            { char: '窗', full: '十金大田 (JCKW)', code: 'JW' },
+            { char: '床', full: '戈木 (ID)', code: 'ID' },
+            { char: '椅', full: '木大一口 (DKMR)', code: 'DR' },
+            { char: '燈', full: '火弓人廿 (FNOT)', code: 'FT' },
+            { char: '腦', full: '月女女田 (BVVW)', code: 'BW' },
+            { char: '電', full: '一月田山 (MBWU)', code: 'MU' },
+            { char: '哥', full: '一口一口 (MRMR)', code: 'MR' },
+            { char: '弟', full: '金弓中竹 (CNLH)', code: 'CH' },
+            { char: '姐', full: '女月一 (VBM)', code: 'VM' },
+            { char: '妹', full: '女十木 (VJD)', code: 'VD' },
+            { char: '媽', full: '女尸手火 (VSQF)', code: 'VF' },
+            { char: '爸', full: '金大尸山 (CKSU)', code: 'CU' },
+            { char: '男', full: '田大尸 (WKS)', code: 'WS' },
+            { char: '音', full: '卜廿日 (YTA)', code: 'YA' },
+            { char: '畫', full: '中土田一 (LGWM)', code: 'LM' },
+            { char: '圖', full: '田口口田 (WRRW)', code: 'WW' },
+            { char: '花', full: '廿人心 (TOP)', code: 'TP' },
+            { char: '草', full: '廿日十 (TAJ)', code: 'TJ' },
+            { char: '樹', full: '木土廿戈 (DGTI)', code: 'DI' },
+            { char: '狗', full: '大竹心口 (KHPR)', code: 'KR' },
+            { char: '貓', full: '月竹廿田 (BHTW)', code: 'BW' },
+            { char: '豬', full: '一人十大日 (MOJKA)', code: 'MA' },
+            { char: '牛', full: '竹手 (HQ)', code: 'HQ' },
+            { char: '羊', full: '廿手 (TQ)', code: 'TQ' },
+            { char: '馬', full: '尸手火 (SQF)', code: 'SF' },
+            { char: '魚', full: '弓田火 (NWF)', code: 'NF' },
+            { char: '好', full: '女弓木 (VND)', code: 'VD' },
+            { char: '多', full: '弓戈弓戈 (NINI)', code: 'NI' },
+            { char: '情', full: '心手一月 (PQMB)', code: 'PB' },
+            { char: '朋', full: '月月 (BB)', code: 'BB' },
+            { char: '二', full: '一一 (MM)', code: 'MM' }
+        ];
+
+        // 轉換英文字母代碼為字根顯示： e.g. "AB" -> "日月 (AB)"
+        function formatCodeDisplay(codeStr) {
+            let roots = codeStr.split('').map(char => rootMap[char] || char).join('');
+            return `${roots} (${codeStr})`;
+        }
+
+        // 洗牌演算法
+        function shuffleArray(array) {
+            let curId = array.length;
+            while (0 !== curId) {
+                let randId = Math.floor(Math.random() * curId);
+                curId -= 1;
+                let tmp = array[curId];
+                array[curId] = array[randId];
+                array[randId] = tmp;
+            }
+            return array;
+        }
+
+        // 產生混淆選項
+        function generateOptions(correctCode) {
+            let keys = Object.keys(rootMap);
+            let options = new Set();
+            options.add(correctCode);
+
+            // 確保產生4個不重複的選項
+            while(options.size < 4) {
+                let rand1 = keys[Math.floor(Math.random() * keys.length)];
+                let rand2 = keys[Math.floor(Math.random() * keys.length)];
+                let fakeCode = rand1 + rand2;
+                options.add(fakeCode);
+            }
+
+            return shuffleArray(Array.from(options));
+        }
+
+        const questionsContainer = document.getElementById('questionsContainer');
+        let questionsData = [];
+
+        // 初始化與渲染題目
+        function initQuiz() {
+            // 洗牌題目順序
+            let shuffledData = shuffleArray([...rawData]);
+            
+            shuffledData.forEach((item, index) => {
+                let qNum = index + 1;
+                let options = generateOptions(item.code);
+                
+                // 儲存實際呈現的資料以便稍後驗證
+                questionsData.push({
+                    id: qNum,
+                    char: item.char,
+                    correctCode: item.code,
+                    fullCangjie: item.full
+                });
+
+                // 構建 HTML
+                let optionsHtml = options.map((opt, optIndex) => `
+                    <div class="relative">
+                        <input type="radio" id="q${qNum}_opt${optIndex}" name="q${qNum}" value="${opt}" class="radio-custom sr-only hidden peer">
+                        <label for="q${qNum}_opt${optIndex}" id="label_q${qNum}_${opt}" class="flex items-center justify-center w-full p-3 text-lg font-medium text-slate-700 bg-slate-50 border-2 border-slate-200 rounded-xl cursor-pointer hover:bg-slate-100 transition duration-200 ease-in-out peer-checked:bg-blue-50 peer-checked:border-blue-500 peer-checked:text-blue-700">
+                            ${formatCodeDisplay(opt)}
+                        </label>
+                    </div>
+                `).join('');
+
+                let cardHtml = `
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 hover:shadow-md transition duration-300" id="card_q${qNum}">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-sm font-bold text-slate-400">Question ${qNum} / 70</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-5">「<span class="text-indigo-600 text-3xl">${item.char}</span>」的速成碼是什麼？</h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            ${optionsHtml}
+                        </div>
+                        <div id="explanation_q${qNum}" class="hidden mt-5 p-4 rounded-lg bg-slate-50 border border-slate-100 text-sm text-slate-600 leading-relaxed">
+                            <!-- 詳解將注入於此 -->
+                        </div>
+                    </div>
+                `;
+                questionsContainer.insertAdjacentHTML('beforeend', cardHtml);
+            });
+        }
+
+        // 處理表單提交
+        document.getElementById('quizForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            let score = 0;
+            let answered = 0;
+
+            questionsData.forEach(q => {
+                let selected = document.querySelector(`input[name="q${q.id}"]:checked`);
+                let card = document.getElementById(`card_q${q.id}`);
+                let explanationBox = document.getElementById(`explanation_q${q.id}`);
+                
+                // 禁用所有單選按鈕
+                document.querySelectorAll(`input[name="q${q.id}"]`).forEach(input => input.disabled = true);
+
+                let explanationText = `<strong>📝 詳解：</strong><br>「${q.char}」的完整倉頡碼為 <span class="text-indigo-600 font-bold">${q.fullCangjie}</span>。<br>速成取首尾兩碼，因此正確答案為 <span class="text-green-600 font-bold">${formatCodeDisplay(q.correctCode)}</span>。`;
+
+                if (selected) {
+                    answered++;
+                    let selectedLabel = document.getElementById(`label_q${q.id}_${selected.value}`);
+                    let correctLabel = document.getElementById(`label_q${q.id}_${q.correctCode}`);
+
+                    if (selected.value === q.correctCode) {
+                        score++;
+                        selectedLabel.classList.add('correct-answer');
+                    } else {
+                        selectedLabel.classList.add('wrong-answer');
+                        if(correctLabel) correctLabel.classList.add('correct-answer');
+                    }
+                } else {
+                    // 未作答，標示正確答案
+                    let correctLabel = document.getElementById(`label_q${q.id}_${q.correctCode}`);
+                    if(correctLabel) correctLabel.classList.add('correct-answer');
+                    explanationText = `<span class="text-red-500 font-bold">⚠️ 您尚未作答此題。</span><br>` + explanationText;
+                }
+
+                explanationBox.innerHTML = explanationText;
+                explanationBox.classList.remove('hidden');
+            });
+
+            // 顯示結果
+            const resultsBlock = document.getElementById('resultsBlock');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const scoreMessage = document.getElementById('scoreMessage');
+            
+            resultsBlock.classList.remove('hidden');
+            scoreDisplay.textContent = `${score} / 70`;
+
+            if (score === 70) {
+                scoreMessage.innerHTML = "🏆 完美！您是真正的<strong class='text-indigo-600'>打字專家</strong>！";
+            } else if (score >= 50) {
+                scoreMessage.innerHTML = "🔥 表現非常優異！您的中打基本功相當深厚！";
+            } else if (score >= 30) {
+                scoreMessage.innerHTML = "👍 不錯哦！只要再多加練習，很快就能行雲流水！";
+            } else {
+                scoreMessage.innerHTML = "💪 繼續加油！請參考上方的詳解來加強對字根的記憶。";
+            }
+
+            // 隱藏提交按鈕避免重複提交
+            document.getElementById('submitBtn').style.display = 'none';
+
+            // 滾動到結果區塊
+            setTimeout(() => {
+                resultsBlock.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        });
+
+        // 網頁載入時啟動
+        window.onload = initQuiz;
+
+    </script>
+</body>
+</html>
